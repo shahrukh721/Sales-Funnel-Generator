@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Self Publishing Platform - Spines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', system-ui, sans-serif; color: #133B49; background: #fff; overflow-x: hidden; }
+
+    /* ── NAV ─────────────────────────────────────────────── */
+    .nav-wrapper {
+      position: sticky; top: 0; z-index: 100;
+      background: linear-gradient(115deg, #c2ede2 0%, #d8f4ed 40%, #eaf9f5 100%);
+      padding: 10px 32px;
+    }
+    .nav {
+      max-width: 1220px; margin: 0 auto;
+      background: #fff;
+      border-radius: 50px;
+      padding: 0 28px; height: 58px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-text .brand { font-size: 17px; font-weight: 700; color: #133B49; line-height: 1.1; }
+    .nav-logo-text .sub { font-size: 10px; color: #8aacb8; font-weight: 400; }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    .nav-phone {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 14px; font-weight: 500; color: #133B49; text-decoration: none;
+    }
+    .nav-phone svg { width: 16px; height: 16px; stroke: #1CD5AA; fill: none; }
+    .nav-cta {
+      background: #1CD5AA; color: #133B49;
+      font-size: 14px; font-weight: 700;
+      padding: 10px 22px; border-radius: 50px; border: none;
+      cursor: pointer; text-decoration: none;
+    }
+    .nav-cta:hover { background: #19c8a0; }
+
+    /* ── AURORA BACKGROUND ───────────────────────────────── */
+    @keyframes aurora {
+      from { background-position: 50% 50%, 50% 50%; }
+      to   { background-position: 350% 50%, 350% 50%; }
+    }
+    .aurora-wrap {
+      position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
+    }
+    .aurora-layer {
+      position: absolute;
+      inset: -10px;
+      opacity: 0.5;
+      will-change: transform;
+      pointer-events: none;
+      background-image:
+        repeating-linear-gradient(100deg,#fff 0%,#fff 7%,transparent 10%,transparent 12%,#fff 16%),
+        repeating-linear-gradient(100deg,#3b82f6 10%,#a5b4fc 15%,#93c5fd 20%,#ddd6fe 25%,#60a5fa 30%);
+      background-size: 300%, 200%;
+      background-position: 50% 50%, 50% 50%;
+      filter: blur(10px) invert(1);
+      -webkit-mask-image: radial-gradient(ellipse at 100% 0%, black 10%, transparent 70%);
+              mask-image: radial-gradient(ellipse at 100% 0%, black 10%, transparent 70%);
+    }
+    .aurora-layer::after {
+      content: "";
+      position: absolute; inset: 0;
+      background-image:
+        repeating-linear-gradient(100deg,#fff 0%,#fff 7%,transparent 10%,transparent 12%,#fff 16%),
+        repeating-linear-gradient(100deg,#3b82f6 10%,#a5b4fc 15%,#93c5fd 20%,#ddd6fe 25%,#60a5fa 30%);
+      background-size: 200%, 100%;
+      background-attachment: fixed;
+      animation: aurora 60s linear infinite;
+      mix-blend-mode: difference;
+    }
+
+    /* ── HERO ─────────────────────────────────────────────── */
+    .hero {
+      background: #f0fdf9;
+      padding: 52px 48px 68px;
+      position: relative; overflow: hidden;
+    }
+    .hero-inner {
+      max-width: 1220px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 460px;
+      gap: 40px; align-items: center;
+    }
+    .hero-h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(38px, 4vw, 58px);
+      font-weight: 800; color: #133B49;
+      line-height: 1.08; letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+    .hero-sub { font-size: 17px; font-weight: 600; color: #133B49; margin-bottom: 16px; }
+    .hero-bullets { list-style: none; margin-bottom: 32px; }
+    .hero-bullets li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 15px; color: #2e566a; padding: 4px 0; line-height: 1.45;
+    }
+    .hero-bullets li::before {
+      content: ''; width: 7px; height: 7px;
+      background: #1CD5AA; border-radius: 50%;
+      flex-shrink: 0; margin-top: 6px;
+    }
+    .hero-trust { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .trust-divider { width: 1px; height: 40px; background: #ccdde5; }
+    .trust-item { display: flex; align-items: center; gap: 8px; }
+    .trust-logo-tp { display: flex; align-items: center; gap: 6px; }
+    .trust-count { font-size: 22px; font-weight: 800; color: #133B49; }
+    .trust-count-label { font-size: 12px; color: #8aacb8; font-weight: 500; }
+
+    /* ── FORM CARD ─────────────────────────────────────────── */
+    .hero-right { position: relative; }
+    .hero-books {
+      position: absolute;
+      right: -80px; top: 50%; transform: translateY(-50%);
+      display: flex; flex-direction: column; gap: 6px;
+      z-index: 0; opacity: 0.9;
+    }
+    .hero-books-row { display: flex; gap: 6px; }
+    .book-cover {
+      border-radius: 4px;
+      box-shadow: 2px 4px 12px rgba(0,0,0,0.18);
+      overflow: hidden; flex-shrink: 0;
+    }
+    .book-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .form-card {
+      background: #fff; border-radius: 18px;
+      padding: 28px 28px 24px;
+      box-shadow: 0 10px 48px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.05);
+      position: relative; z-index: 1;
+    }
+    .form-card-title {
+      font-size: 20px; font-weight: 700; color: #133B49;
+      line-height: 1.28; margin-bottom: 18px;
+    }
+    .form-card-title span { color: #1CD5AA; }
+    .input-wrap { position: relative; margin-bottom: 10px; }
+    .input-icon {
+      position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+      width: 15px; height: 15px; stroke: #1CD5AA; fill: none;
+    }
+    .form-field {
+      width: 100%; padding: 13px 13px 13px 36px;
+      border: 1.5px solid #d4e0e8; border-radius: 10px;
+      font-family: 'DM Sans', sans-serif; font-size: 14px; color: #133B49;
+      background: #fff; outline: none;
+    }
+    .form-field::placeholder { color: #a8bfc8; }
+    .form-field:focus { border-color: #1CD5AA; }
+    .phone-wrap { display: flex; gap: 8px; margin-bottom: 10px; }
+    .phone-flag {
+      display: flex; align-items: center; gap: 5px;
+      padding: 0 12px; border: 1.5px solid #d4e0e8; border-radius: 10px;
+      font-size: 14px; color: #133B49; font-weight: 500;
+      background: #fff; white-space: nowrap; cursor: pointer;
+    }
+    .phone-field {
+      flex: 1; padding: 13px 13px;
+      border: 1.5px solid #d4e0e8; border-radius: 10px;
+      font-family: 'DM Sans', sans-serif; font-size: 14px; color: #133B49;
+      background: #fff; outline: none;
+    }
+    .phone-field::placeholder { color: #a8bfc8; }
+    .phone-field:focus { border-color: #1CD5AA; }
+    .form-consent {
+      display: flex; align-items: flex-start; gap: 8px;
+      margin-bottom: 14px; cursor: pointer;
+    }
+    .form-consent input[type="checkbox"] {
+      width: 15px; height: 15px; margin-top: 2px;
+      accent-color: #1CD5AA; flex-shrink: 0;
+    }
+    .form-consent span { font-size: 12px; color: #8aacb8; line-height: 1.5; }
+    .form-consent a { color: #1CD5AA; text-decoration: underline; }
+    .form-submit {
+      width: 100%; background: #1CD5AA; color: #fff;
+      font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 700;
+      padding: 14px; border-radius: 10px; border: none;
+      cursor: pointer; margin-bottom: 14px;
+    }
+    .form-submit:hover { background: #18c49b; }
+    .form-members {
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; font-size: 11px; color: #a8bfc8;
+    }
+    .ibpa-badge {
+      font-size: 10px; font-weight: 700; color: #133B49;
+      border: 1px solid #d4e0e8; border-radius: 4px;
+      padding: 3px 7px; line-height: 1.35; text-align: center;
+    }
+
+    /* Footer CTA form card extra: testimonial block */
+    .form-testimonial {
+      display: flex; gap: 12px;
+      background: #f4fdfb; border-radius: 10px;
+      padding: 12px 14px; margin-bottom: 18px;
+    }
+    .form-testimonial-avatar {
+      width: 46px; height: 46px; border-radius: 50%;
+      object-fit: cover; flex-shrink: 0;
+      background: #c5ede5; overflow: hidden;
+    }
+    .form-testimonial-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .form-testimonial-quote {
+      font-size: 12px; font-style: italic; color: #2e566a; line-height: 1.55;
+    }
+    .form-testimonial-author {
+      font-size: 11px; font-weight: 700; color: #133B49; margin-top: 4px; font-style: normal;
+    }
+
+    /* ── PARTNER LOGOS ───────────────────────────────────── */
+    .logos-bar {
+      border-top: 1px solid #e8edf2; border-bottom: 1px solid #e8edf2;
+      background: #fff; padding: 20px 48px;
+    }
+    .logos-inner {
+      max-width: 1220px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 28px;
+    }
+    .plogo { color: #9db8c4; font-weight: 700; font-size: 14px; white-space: nowrap; }
+
+    /* ── STATS ───────────────────────────────────────────── */
+    .stats-bar { background: #f5f0e8; padding: 44px 48px; }
+    .stats-inner {
+      max-width: 1220px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4,1fr); flex: 1;
+    }
+    .stat-item { padding: 0 32px; border-right: 1px solid #d6c9b5; }
+    .stat-item:first-child { padding-left: 0; }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 2.8vw, 40px); font-weight: 700;
+      color: #1CD5AA; line-height: 1; margin-bottom: 8px;
+    }
+    .stat-label { font-size: 13px; color: #6a8a96; line-height: 1.45; }
+    .stat-phone-btn {
+      width: 50px; height: 50px;
+      background: #f09090; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; border: none; cursor: pointer;
+    }
+    .stat-phone-btn svg { width: 20px; height: 20px; fill: #fff; }
+
+    /* ── HOW IT WORKS ────────────────────────────────────── */
+    .hiw {
+      padding: 80px 48px;
+      background: linear-gradient(180deg, #edfaf6 0%, #f8fffe 50%, #fff 100%);
+    }
+    .hiw-inner { max-width: 1220px; margin: 0 auto; }
+    .section-label {
+      font-size: 11.5px; font-weight: 700; color: #1CD5AA;
+      letter-spacing: 0.13em; text-transform: uppercase; margin-bottom: 14px;
+    }
+    .hiw-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(30px, 3.2vw, 46px); font-weight: 700;
+      color: #133B49; line-height: 1.14; margin-bottom: 14px; letter-spacing: -0.02em;
+    }
+    .hiw-desc {
+      font-size: 15.5px; color: #6a8a96; max-width: 560px;
+      line-height: 1.68; margin-bottom: 48px;
+    }
+    .hiw-tabs {
+      display: flex; border-bottom: 2px solid #e8edf2; margin-bottom: 0;
+    }
+    .hiw-tab {
+      padding: 14px 0; margin-right: 44px;
+      font-size: 13.5px; font-weight: 500; color: #8aacb8;
+      cursor: pointer; border: none; background: none;
+      font-family: 'DM Sans', sans-serif;
+      border-bottom: 3px solid transparent; margin-bottom: -2px;
+      text-align: left; white-space: nowrap;
+    }
+    .hiw-tab .step-num {
+      display: block; font-size: 11px; font-weight: 700; color: #1CD5AA;
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px;
+    }
+    .hiw-tab.active { color: #133B49; border-bottom-color: #1CD5AA; font-weight: 600; }
+    .hiw-panels { padding: 52px 0 0; }
+    .hiw-panel { display: none; }
+    .hiw-panel.active {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: start;
+    }
+    .hiw-panel-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px; font-weight: 700; color: #133B49;
+      line-height: 1.22; margin-bottom: 24px;
+    }
+    .hiw-items { list-style: none; margin-bottom: 32px; }
+    .hiw-items li {
+      display: flex; gap: 12px; padding: 10px 0;
+      font-size: 14.5px; color: #2e566a; line-height: 1.55;
+      border-bottom: 1px solid #eef3f6;
+    }
+    .hiw-items li:last-child { border-bottom: none; }
+    .hiw-item-icon {
+      width: 28px; height: 28px;
+      background: rgba(28,213,170,0.12); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .hiw-item-icon svg { width: 13px; height: 13px; stroke: #1CD5AA; fill: none; stroke-width: 2; }
+    .hiw-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #1CD5AA; color: #fff;
+      font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700;
+      padding: 12px 26px; border-radius: 50px; border: none;
+      cursor: pointer; text-decoration: none;
+    }
+    .hiw-btn:hover { background: #18c49b; }
+    .hiw-visual {
+      background: #e4f8f2; border-radius: 14px;
+      min-height: 300px; display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hiw-visual img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+
+    /* ── 9 OUT OF 10 ─────────────────────────────────────── */
+    .proof {
+      background: #f4fdfb; padding: 80px 48px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .proof-card {
+      background: #fff; border-radius: 20px;
+      padding: 52px 64px; max-width: 740px; width: 100%;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.07); text-align: center;
+    }
+    .proof-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 3.2vw, 42px); font-weight: 700;
+      color: #133B49; line-height: 1.14; margin-bottom: 20px;
+    }
+    .proof-body {
+      font-size: 14.5px; color: #6a8a96; line-height: 1.72;
+      max-width: 520px; margin: 0 auto 36px;
+    }
+    .proof-body strong { color: #133B49; font-weight: 600; }
+    .proof-quote {
+      font-size: 15px; font-style: italic; color: #133B49;
+      line-height: 1.6; margin-bottom: 12px; min-height: 50px;
+    }
+    .proof-author { font-size: 13.5px; font-weight: 600; color: #8aacb8; }
+    .proof-nav {
+      display: flex; align-items: center; justify-content: center;
+      gap: 16px; margin-top: 22px;
+    }
+    .proof-arrow {
+      width: 36px; height: 36px; border: 1.5px solid #d4e0e8;
+      border-radius: 50%; background: #fff; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px; color: #133B49;
+    }
+    .proof-arrow:hover { border-color: #1CD5AA; color: #1CD5AA; }
+
+    /* ── SERVICES ────────────────────────────────────────── */
+    .services { padding: 80px 48px; background: #fff; }
+    .services-inner { max-width: 1220px; margin: 0 auto; }
+    .services-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3.2vw, 44px); font-weight: 700;
+      color: #133B49; line-height: 1.14; margin-bottom: 48px; text-align: center;
+    }
+    .services-headline span { color: #1CD5AA; }
+    .services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .service-card {
+      border: 1.5px solid #e5edf2; border-radius: 14px; padding: 26px;
+    }
+    .service-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.07); }
+    .service-icon {
+      width: 42px; height: 42px; background: #1CD5AA; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
+    }
+    .service-icon svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 2; }
+    .service-title { font-size: 16px; font-weight: 700; color: #133B49; margin-bottom: 8px; }
+    .service-desc { font-size: 13px; color: #6a8a96; line-height: 1.62; margin-bottom: 14px; }
+    .service-checks { list-style: none; }
+    .service-checks li {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 13px; color: #133B49; font-weight: 500; padding: 3px 0;
+    }
+    .service-checks li::before { content: '✓'; color: #1CD5AA; font-weight: 800; }
+
+    /* ── GLOBAL + TESTIMONIALS ───────────────────────────── */
+    .global { padding: 80px 48px; background: #fff; text-align: center; }
+    .global-inner { max-width: 1220px; margin: 0 auto; }
+    .global-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 3.8vw, 52px); font-weight: 700;
+      color: #133B49; line-height: 1.12; margin-bottom: 18px;
+    }
+    .global-desc {
+      font-size: 15px; color: #6a8a96; line-height: 1.72;
+      max-width: 560px; margin: 0 auto 56px;
+    }
+    .global-platform-logos {
+      display: flex; align-items: center; justify-content: center;
+      gap: 40px; flex-wrap: wrap; margin-bottom: 80px;
+    }
+    .glogo { font-size: 14px; font-weight: 700; color: #9db8c4; }
+
+    .authors-headline {
+      font-size: clamp(24px, 2.8vw, 38px); font-weight: 700;
+      color: #133B49; line-height: 1.2; margin-bottom: 8px; text-align: center;
+    }
+    .authors-headline span { color: #1CD5AA; }
+    .authors-sub { font-size: 14.5px; color: #8aacb8; margin-bottom: 44px; text-align: center; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; text-align: left; }
+    .t-card {
+      border: 1.5px solid #e5edf2; border-radius: 14px;
+      padding: 22px 22px 18px; position: relative; overflow: hidden;
+    }
+    .t-avatar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .t-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 700; color: #fff; flex-shrink: 0;
+    }
+    .t-name { font-size: 13px; font-weight: 700; color: #133B49; }
+    .t-role { font-size: 11.5px; color: #8aacb8; }
+    .t-text { font-size: 13px; color: #3a606e; line-height: 1.65; margin-bottom: 12px; }
+    .t-stars { color: #f4a827; font-size: 13px; }
+    .t-quote-mark {
+      position: absolute; bottom: 12px; right: 18px;
+      font-size: 56px; color: #eef3f6; line-height: 1; font-family: Georgia, serif;
+      pointer-events: none;
+    }
+
+    /* ── FOOTER CTA ──────────────────────────────────────── */
+    .footer-cta { background: #f4fdfb; padding: 80px 48px; }
+    .footer-cta-inner {
+      max-width: 1220px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 440px;
+      gap: 80px; align-items: center;
+    }
+    .footer-cta-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3.2vw, 46px); font-weight: 700;
+      color: #133B49; line-height: 1.14; margin-bottom: 14px;
+    }
+    .footer-cta-desc { font-size: 15.5px; color: #6a8a96; line-height: 1.68; }
+
+    /* ── FOOTER ──────────────────────────────────────────── */
+    .footer { background: #fff; padding: 0 48px; }
+    .footer-inner {
+      max-width: 1220px; margin: 0 auto;
+      border: 1.5px solid #e5edf2; border-radius: 16px;
+      padding: 40px 40px 0; margin-top: 0;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: 40px; padding-bottom: 36px;
+      border-bottom: 1px solid #e5edf2;
+    }
+    .footer-col-title { font-size: 14px; font-weight: 700; color: #133B49; margin-bottom: 16px; }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a { font-size: 13.5px; color: #6a8a96; text-decoration: none; }
+    .footer-links a:hover { color: #1CD5AA; }
+    .footer-contact-item { font-size: 13.5px; color: #6a8a96; margin-bottom: 8px; line-height: 1.5; }
+    .footer-social { display: flex; gap: 10px; margin-top: 2px; }
+    .footer-social a {
+      width: 34px; height: 34px; border: 1.5px solid #d4e0e8;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: #6a8a96; text-decoration: none; font-size: 14px;
+    }
+    .footer-social a:hover { border-color: #1CD5AA; color: #1CD5AA; }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px 0; gap: 24px; flex-wrap: wrap;
+    }
+    .footer-badges { display: flex; gap: 40px; flex-wrap: wrap; }
+    .footer-badge { display: flex; align-items: center; gap: 10px; }
+    .footer-badge svg { width: 22px; height: 22px; stroke: #1CD5AA; fill: none; stroke-width: 2; }
+    .footer-badge strong { display: block; font-size: 14px; font-weight: 700; color: #133B49; }
+    .footer-badge span { font-size: 12px; color: #8aacb8; }
+    .footer-copy { font-size: 13px; color: #8aacb8; }
+
+    /* ── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .hero-books { display: none; }
+    }
+    @media (max-width: 960px) {
+      .hero-inner, .footer-cta-inner { grid-template-columns: 1fr; }
+      .hiw-panel.active { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: repeat(2,1fr); }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2,1fr); gap: 24px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .nav-wrapper { padding: 8px 12px; }
+      .hero, .hiw, .services, .global, .footer-cta, .footer, .logos-bar, .stats-bar, .proof { padding-left: 20px; padding-right: 20px; }
+      .services-grid, .footer-grid { grid-template-columns: 1fr; }
+      .nav-phone { display: none; }
+      .hiw-tabs { overflow-x: auto; }
+      .proof-card { padding: 36px 24px; }
+      .global-platform-logos { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ✏️ EDIT: navigation -->
+<div class="nav-wrapper">
+<nav class="nav">
+  <a href="#" class="nav-logo">
+    <!-- Spines double-arc logo mark -->
+    <svg width="34" height="36" viewBox="0 0 34 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M26 6C26 6 20 4 14 9C8 14 5 14 5 17" stroke="#5EDEC7" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M5 17C5 17 8 17 12 14C16 11 21 10 26 6" stroke="#1CD5AA" stroke-width="4.5" stroke-linecap="round" opacity="0.4"/>
+      <path d="M8 19C8 19 14 21 20 16C26 11 29 11 29 14" stroke="#0e9e7c" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M8 19C8 19 11 22 16 22C21 22 26 19 29 14" stroke="#1CD5AA" stroke-width="4.5" stroke-linecap="round" opacity="0.35"/>
+    </svg>
+    <div class="nav-logo-text">
+      <div class="brand">Spines</div>
+      <div class="sub">Online Publishing Platform</div>
+    </div>
+  </a>
+  <div class="nav-right">
+    <a href="tel:+17274977933" class="nav-phone">
+      <svg viewBox="0 0 24 24" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.25h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.83a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      +1-727-497-7933
+    </a>
+    <a href="#get-started" class="nav-cta">Get a Unique Offer</a>
+  </div>
+</nav>
+</div>
+
+<!-- ✏️ EDIT: hero headline, bullets, form -->
+<section class="hero">
+  <div class="aurora-wrap"><div class="aurora-layer"></div></div>
+  <div class="hero-inner" style="position:relative;z-index:1">
+    <div class="hero-left">
+      <h1 class="hero-h1">Bring Your Book<br>to Life</h1>
+      <p class="hero-sub">Experience easier publishing with one powerful platform:</p>
+      <ul class="hero-bullets">
+        <li>Premium Print, Ebook &amp; Audiobook</li>
+        <li>Global Distribution Up to 100 Top-Tier Channels</li>
+        <li>Your Own Expert Publishing Team</li>
+        <li>100% Rights. Unlimited Revisions.</li>
+        <li>Stunning Cover Design Built on Bestsellers Data</li>
+      </ul>
+      <div class="hero-trust">
+        <!-- Trustpilot -->
+        <div class="trust-item">
+          <div class="trust-logo-tp">
+            <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z" fill="#00b67a"/></svg>
+            <div>
+              <div style="font-size:11.5px;font-weight:700;color:#00b67a;line-height:1">Trustpilot</div>
+              <div style="color:#00b67a;font-size:11px;letter-spacing:1px;line-height:1.2">★★★★★</div>
+              <div style="font-size:11px;font-weight:600;color:#133B49;line-height:1">Excellent</div>
+            </div>
+          </div>
+        </div>
+        <div class="trust-divider"></div>
+        <!-- Google -->
+        <div class="trust-item">
+          <div class="trust-logo-tp">
+            <span style="font-size:20px;font-weight:800;background:linear-gradient(135deg,#4285F4 0%,#EA4335 40%,#FBBC05 70%,#34A853 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1">G</span>
+            <div>
+              <div style="font-size:11.5px;font-weight:700;color:#133B49;line-height:1">Google</div>
+              <div style="color:#f4a827;font-size:11px;letter-spacing:1px;line-height:1.2">★★★★★</div>
+              <div style="font-size:11px;font-weight:600;color:#133B49;line-height:1">Excellent</div>
+            </div>
+          </div>
+        </div>
+        <div class="trust-divider"></div>
+        <!-- Count -->
+        <div class="trust-item">
+          <div>
+            <div class="trust-count">8,000+</div>
+            <div class="trust-count-label">Published Books</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <!-- Decorative book covers -->
+      <div class="hero-books">
+        <div class="hero-books-row">
+          <div class="book-cover" style="width:72px;height:108px;background:#e8423a"></div>
+          <div class="book-cover" style="width:68px;height:104px;margin-top:16px;background:#2f7bc2"></div>
+        </div>
+        <div class="hero-books-row" style="margin-top:10px">
+          <div class="book-cover" style="width:66px;height:100px;background:#f0a030"></div>
+          <div class="book-cover" style="width:70px;height:108px;margin-top:-10px;background:#1a6b48"></div>
+        </div>
+        <div class="hero-books-row" style="margin-top:10px">
+          <div class="book-cover" style="width:70px;height:105px;background:#7b3a9e"></div>
+          <div class="book-cover" style="width:66px;height:100px;margin-top:14px;background:#c84a20"></div>
+        </div>
+      </div>
+      <!-- Form card -->
+      <div id="get-started" class="form-card">
+        <h2 class="form-card-title">Your story matters. Let's talk<br>about how <span>to publish it.</span></h2>
+        <div class="input-wrap">
+          <svg class="input-icon" viewBox="0 0 24 24" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <input type="text" class="form-field" placeholder="Full Name" />
+        </div>
+        <div class="input-wrap">
+          <svg class="input-icon" viewBox="0 0 24 24" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <input type="email" class="form-field" placeholder="Email" />
+        </div>
+        <div class="phone-wrap">
+          <div class="phone-flag">🇺🇸 +1</div>
+          <input type="tel" class="phone-field" placeholder="201-555-0123" />
+        </div>
+        <label class="form-consent">
+          <input type="checkbox" />
+          <span>I consent to the <a href="#">text messages agreement</a></span>
+        </label>
+        <button class="form-submit">Get a Unique Offer &gt;</button>
+        <div class="form-members">
+          Members of &nbsp;
+          <span class="ibpa-badge">Independent Book<br>Publishers Association</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ✏️ EDIT: partner logos -->
+<div class="logos-bar">
+  <div class="logos-inner">
+    <div class="plogo" style="font-size:12px;letter-spacing:0.02em;font-family:'Playfair Display',serif;opacity:.7">HarperCollins</div>
+    <div class="plogo" style="color:#d4002a;font-weight:900;font-size:16px">BAM!</div>
+    <div class="plogo" style="color:#4285F4;font-weight:700;font-size:15px">Google</div>
+    <div class="plogo" style="font-size:11.5px;letter-spacing:0.05em;line-height:1.3">INGRAM<br><span style="font-weight:500;font-size:9.5px">CONTENT GROUP</span></div>
+    <div class="plogo" style="color:#e54028;font-size:15px">🅺 kobo</div>
+    <div class="plogo" style="font-size:13px">ⓘ islanders</div>
+    <div class="plogo" style="font-size:14px">Adlibris ♡</div>
+  </div>
+</div>
+
+<!-- ✏️ EDIT: stats -->
+<section class="stats-bar">
+  <div class="stats-inner">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-num">3 Weeks</div>
+        <div class="stat-label">Go from manuscript to global distribution in just weeks</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100% Rights</div>
+        <div class="stat-label">You keep full ownership of your book</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100+ Channels</div>
+        <div class="stat-label">Get listed on Amazon and 100+ other retailers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">1:1 Guidance</div>
+        <div class="stat-label">Work with your own dedicated publishing expert</div>
+      </div>
+    </div>
+    <button class="stat-phone-btn" aria-label="Call us">
+      <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.25h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.83a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- ✏️ EDIT: how it works steps -->
+<section class="hiw">
+  <div class="hiw-inner">
+    <div class="section-label">How It Works</div>
+    <h2 class="hiw-headline">How to Publish with Spines<br>in just four simple steps</h2>
+    <p class="hiw-desc">Spines handles editing, cover design, formatting, and global distribution—making publishing simple, professional, and profitable.</p>
+
+    <div class="hiw-tabs" role="tablist">
+      <button class="hiw-tab active" onclick="showStep(0)">
+        <span class="step-num">Step 1</span>Upload Your Manuscript
+      </button>
+      <button class="hiw-tab" onclick="showStep(1)">
+        <span class="step-num">Step 2</span>Edit &amp; Perfect Your Book
+      </button>
+      <button class="hiw-tab" onclick="showStep(2)">
+        <span class="step-num">Step 3</span>Design Your Cover &amp; Layout
+      </button>
+      <button class="hiw-tab" onclick="showStep(3)">
+        <span class="step-num">Step 4</span>Publish &amp; Distribute
+      </button>
+    </div>
+
+    <div class="hiw-panels">
+      <div class="hiw-panel active" id="step-0">
+        <div>
+          <h3 class="hiw-panel-title">Upload Your Manuscript<br>With A Few Clicks</h3>
+          <ul class="hiw-items">
+            <li>
+              <div class="hiw-item-icon"><svg viewBox="0 0 24 24" stroke-width="2"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg></div>
+              <span>Easily upload your manuscript with Spines' user-friendly dashboard. Just fill in a few detail boxes, like book title, author's name, and category.</span>
+            </li>
+            <li>
+              <div class="hiw-item-icon"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <span>Instantly receive a copyright certificate for your book. Instantly receive a copyright certificate for your book.</span>
+            </li>
+          </ul>
+          <a href="#get-started" class="hiw-btn">Get Started &gt;</a>
+        </div>
+        <div class="hiw-visual">
+          <img src="https://placehold.co/560x320/d4f3eb/1CD5AA?text=Upload+Dashboard" alt="Upload dashboard" />
+        </div>
+      </div>
+
+      <div class="hiw-panel" id="step-1">
+        <div>
+          <h3 class="hiw-panel-title">Edit &amp; Perfect<br>Your Book</h3>
+          <ul class="hiw-items">
+            <li>
+              <div class="hiw-item-icon"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4z"/></svg></div>
+              <span>Our expert editors review your manuscript for grammar, clarity, and flow — ensuring a professional, reader-ready result.</span>
+            </li>
+            <li>
+              <div class="hiw-item-icon"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+              <span>Fast turnaround with multiple revision rounds included — you stay in control the whole time.</span>
+            </li>
+          </ul>
+          <a href="#get-started" class="hiw-btn">Get Started &gt;</a>
+        </div>
+        <div class="hiw-visual">
+          <img src="https://placehold.co/560x320/d4f3eb/1CD5AA?text=Editing+Process" alt="Editing" />
+        </div>
+      </div>
+
+      <div class="hiw-panel" id="step-2">
+        <div>
+          <h3 class="hiw-panel-title">Design Your Cover<br>&amp; Layout</h3>
+          <ul class="hiw-items">
+            <li>
+              <div class="hiw-item-icon"><svg viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+              <span>Professional cover designers create a cover based on bestseller data and your vision — built to stand out in any market.</span>
+            </li>
+            <li>
+              <div class="hiw-item-icon"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+              <span>Formatted for print, ebook, and audiobook with all major distribution specs met.</span>
+            </li>
+          </ul>
+          <a href="#get-started" class="hiw-btn">Get Started &gt;</a>
+        </div>
+        <div class="hiw-visual">
+          <img src="https://placehold.co/560x320/d4f3eb/1CD5AA?text=Cover+Design" alt="Cover design" />
+        </div>
+      </div>
+
+      <div class="hiw-panel" id="step-3">
+        <div>
+          <h3 class="hiw-panel-title">Publish &amp; Distribute<br>Globally</h3>
+          <ul class="hiw-items">
+            <li>
+              <div class="hiw-item-icon"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+              <span>Your book goes live on Amazon, Apple Books, Barnes &amp; Noble, and 100+ other channels worldwide — in print, ebook, and audio.</span>
+            </li>
+            <li>
+              <div class="hiw-item-icon"><svg viewBox="0 0 24 24" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+              <span>Track royalties in real time through your centralized publishing dashboard.</span>
+            </li>
+          </ul>
+          <a href="#get-started" class="hiw-btn">Get Started &gt;</a>
+        </div>
+        <div class="hiw-visual">
+          <img src="https://placehold.co/560x320/d4f3eb/1CD5AA?text=Distribution" alt="Distribution" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ✏️ EDIT: social proof quote carousel -->
+<section class="proof">
+  <div class="proof-card">
+    <div class="section-label">Did You Know</div>
+    <h2 class="proof-headline">9 Out of 10 Fully Written Books<br>Never Get Published</h2>
+    <p class="proof-body">
+      This is because the publishing process is full of barriers: overcomplicated, time-consuming, and out of reach for most writers. Frustrated and stuck, many give up before they even get the chance.<br><br>
+      Founded by authors and writers themselves, Spines understands the many challenges authors face, aims to <strong>democratize publishing</strong> for writers everywhere.
+    </p>
+    <div>
+      <div class="proof-quote" id="proofQuote"></div>
+      <div class="proof-author" id="proofAuthor"></div>
+      <div class="proof-nav">
+        <button class="proof-arrow" onclick="prevQuote()">&#8249;</button>
+        <button class="proof-arrow" onclick="nextQuote()">&#8250;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ✏️ EDIT: service cards -->
+<section class="services">
+  <div class="services-inner">
+    <h2 class="services-headline">What Makes Our Services<br><span>Stand Out</span></h2>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="service-title">Expert Guidance &amp; Support</div>
+        <div class="service-desc">Personalized assistance from dedicated managers and success specialists to guide you smoothly from manuscript to market.</div>
+        <ul class="service-checks">
+          <li>Dedicated Project Manager</li>
+          <li>Author Success Specialist</li>
+          <li>Personal &amp; Human Support</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4z"/></svg>
+        </div>
+        <div class="service-title">Editing &amp; Quality Assurance</div>
+        <div class="service-desc">Thorough grammar checks and detailed sentence reviews to polish your manuscript for a professional, reader-ready finish.</div>
+        <ul class="service-checks">
+          <li>Expert Grammar &amp; Spell Checking</li>
+          <li>Improved Readability &amp; Flow</li>
+          <li>Better Engaging Writing</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <div class="service-title">Design &amp; Production</div>
+        <div class="service-desc">Custom covers, professional formatting, and multi-format production including ebooks, hardcovers, and audiobooks tailored to your book.</div>
+        <ul class="service-checks">
+          <li>Custom Cover Design</li>
+          <li>Complete eBook Creation</li>
+          <li>Flexible Audiobook Production</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </div>
+        <div class="service-title">Printing &amp; Distribution</div>
+        <div class="service-desc">Print author copies on demand and distribute your book globally through 100+ major retail channels for maximum reach.</div>
+        <ul class="service-checks">
+          <li>Order &amp; Print Your Copies</li>
+          <li>100+ Distribution Channels</li>
+          <li>Maximum Exposure &amp; Accessibility</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div class="service-title">Sales &amp; Royalty Management</div>
+        <div class="service-desc">Transparent royalty tracking, unlimited revisions, and a centralized dashboard to manage your publishing progress and earnings.</div>
+        <ul class="service-checks">
+          <li>Transparent Royalty Management</li>
+          <li>Centralized Publishing Dashboard</li>
+          <li>100% Satisfactory</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <div class="service-title">Marketing &amp; Discoverability</div>
+        <div class="service-desc">Optimize metadata and receive tailored marketing support to boost your book's visibility and connect with the right audience.</div>
+        <ul class="service-checks">
+          <li>Smart Metadata Optimization</li>
+          <li>Tailored Marketing</li>
+          <li>Enhanced Discoverability</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ✏️ EDIT: global audience + testimonials -->
+<section class="global">
+  <div class="global-inner">
+    <h2 class="global-headline">Your Story Deserves<br>a Global Audience</h2>
+    <p class="global-desc">Spines gives your book instant access to a global network of up to 100 publishing and retail platforms across all major markets and formats. It's not just distribution—it's broad visibility for your book, reaching readers worldwide through the industry's leading channels.</p>
+
+    <div class="global-platform-logos">
+      <div class="glogo" style="color:#ff9900;font-style:italic;font-weight:800;font-size:15px">amazon.com</div>
+      <div class="glogo" style="font-family:'Playfair Display',serif;font-size:13px">BARNES &amp; NOBLE</div>
+      <div class="glogo" style="font-size:11px;letter-spacing:0.05em;line-height:1.3">INGRAM<br><span style="font-weight:400;font-size:9px">CONTENT GROUP</span></div>
+      <div class="glogo" style="font-size:11px;letter-spacing:0.04em;line-height:1.3">BAKER<br><span style="font-weight:400;font-size:9px">TAYLOR</span></div>
+      <div class="glogo" style="color:#c0002a;font-weight:900">BAM!</div>
+      <div class="glogo" style="font-size:13px">Adlibris ♡</div>
+      <div class="glogo" style="font-size:13px">🍎 Apple Books</div>
+      <div class="glogo" style="color:#4285F4;font-weight:700">Google</div>
+    </div>
+
+    <h2 class="authors-headline"><span>6,000+ Authors</span> Have Published<br>Their Books With Spines</h2>
+    <p class="authors-sub">All without needing tech or design expertise.</p>
+
+    <div class="testimonials-grid" id="testimonialsGrid"></div>
+  </div>
+</section>
+
+<!-- ✏️ EDIT: footer CTA copy + form -->
+<section class="footer-cta">
+  <div class="footer-cta-inner">
+    <div>
+      <h2 class="footer-cta-title">We're here to help</h2>
+      <p class="footer-cta-desc">Ready to share your story? Tell us what you need — we'll help bring your book to life</p>
+    </div>
+    <div class="form-card">
+      <h2 class="form-card-title">Your story matters. Let's talk<br>about how <span>to publish it.</span></h2>
+      <div class="form-testimonial">
+        <div class="form-testimonial-avatar">
+          <img src="https://placehold.co/46x46/c5ede5/1CD5AA?text=T" alt="Tom Gilroy" />
+        </div>
+        <div>
+          <div class="form-testimonial-quote">"I was impressed with their innovation, they did everything quickly, effectively, pro-actively—they're good."</div>
+          <div class="form-testimonial-author">Tom Gilroy, author of Out of Season</div>
+        </div>
+      </div>
+      <div class="input-wrap">
+        <svg class="input-icon" viewBox="0 0 24 24" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <input type="text" class="form-field" placeholder="Full Name" />
+      </div>
+      <div class="input-wrap">
+        <svg class="input-icon" viewBox="0 0 24 24" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <input type="email" class="form-field" placeholder="Email" />
+      </div>
+      <div class="phone-wrap">
+        <div class="phone-flag">🇺🇸 +1</div>
+        <input type="tel" class="phone-field" placeholder="201-555-0123" />
+      </div>
+      <label class="form-consent">
+        <input type="checkbox" />
+        <span>I consent to the <a href="#">text messages agreement</a></span>
+      </label>
+      <button class="form-submit">Get a Unique Offer &gt;</button>
+      <div class="form-members">
+        Members of &nbsp;
+        <span class="ibpa-badge">Independent Book<br>Publishers Association</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ✏️ EDIT: footer links + contact info -->
+<footer class="footer" style="padding-bottom:48px">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-col-title">Legal</div>
+        <ul class="footer-links">
+          <li><a href="#">Text Message Consent Agreement</a></li>
+          <li><a href="#">Terms and Conditions</a></li>
+          <li><a href="#">Cancellation Policy</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Get in Touch</div>
+        <div class="footer-contact-item"><a href="mailto:hello@spines.com" style="color:#6a8a96;text-decoration:none">hello@spines.com</a></div>
+        <div class="footer-contact-item">Main: <a href="tel:+17274977933" style="color:#6a8a96;text-decoration:none">+1 (727) 497 7933</a></div>
+        <div class="footer-contact-item">Support: <a href="tel:+15618103364" style="color:#6a8a96;text-decoration:none">+1 (561) 810-3364</a></div>
+        <div class="footer-contact-item">1500 Gateway Blvd STE 220<br>Boynton Beach, FL 33426, USA</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Follow Us</div>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook" title="Facebook">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn" title="LinkedIn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram" title="Instagram">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" aria-label="TikTok" title="TikTok">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.79a8.18 8.18 0 0 0 4.78 1.52V6.87a4.85 4.85 0 0 1-1.01-.18z"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube" title="YouTube">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-1.96C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.4 19.54C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#fff"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-badges">
+        <div class="footer-badge">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <div>
+            <strong>100% hassle-free</strong>
+            <span>30-day money-back guarantee</span>
+          </div>
+        </div>
+        <div class="footer-badge">
+          <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <div>
+            <strong>SSL Secure payment</strong>
+            <span>Your information is protected by 256-bit SSL encryption</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-copy">© 2025 Spines</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── How It Works tabs
+function showStep(i) {
+  document.querySelectorAll('.hiw-tab').forEach((t,j) => t.classList.toggle('active', i===j));
+  document.querySelectorAll('.hiw-panel').forEach((p,j) => p.classList.toggle('active', i===j));
+}
+
+// ── Quote carousel
+const quotes = [
+  { text: '"You don\'t have to be great to start, but you have to start to be great."', author: 'Anais Nin' },
+  { text: '"There is no greater agony than bearing an untold story inside you."', author: 'Maya Angelou' },
+  { text: '"If there\'s a book that you want to read, but it hasn\'t been written yet, then you must write it."', author: 'Toni Morrison' },
+  { text: '"Start writing, no matter what. The water does not flow until the faucet is turned on."', author: 'Louis L\'Amour' },
+];
+let qIdx = 0;
+function renderQuote() {
+  document.getElementById('proofQuote').textContent = quotes[qIdx].text;
+  document.getElementById('proofAuthor').textContent = '— ' + quotes[qIdx].author;
+}
+function nextQuote() { qIdx = (qIdx+1) % quotes.length; renderQuote(); }
+function prevQuote() { qIdx = (qIdx-1+quotes.length) % quotes.length; renderQuote(); }
+renderQuote();
+
+// ── Testimonials with avatar circles
+const tData = [
+  { name: 'Daniel Solomon', initial: 'D', color: '#2a5f7a', text: 'The quality of their work exceeded my expectations, and their commitment to excellence was evident at every stage. Spines Publishing handled everything with patience and expertise, making the journey smooth and rewarding.' },
+  { name: 'Melvin Shoales', initial: 'M', color: '#1a8c5a', text: 'There is no other company on the face of the planet that\'s going to put themselves in your shoes every step of the way, and go out of their way to make sure not only that you are successful, but that you, as a published author, develop a backbone!' },
+  { name: 'Hikeem Wallace', initial: 'H', color: '#1b6fa8', text: 'I had the most phenomenal and pleasurable experience working with Isabel. I am overwhelmed with her devotion and leadership… What a spectacular team member under the realm of Spines.' },
+  { name: 'Carlos Andromeda', initial: 'C', color: '#c05e20', text: 'I sent my book to 17 different publishers and got rejected every time, and vanity publishers quoted me between $11k-$17k. With Spines, I got my book published in less than 30 days!' },
+  { name: 'Joshua Holton', initial: 'J', color: '#6b4c2a', text: 'I\'ve paid over $3,500 for editors in the past, and I felt like they changed my book! With Spines, I had complete creative control over how my book turned out.' },
+  { name: 'Emmanuel Randolph Wheagar', initial: 'E', color: '#4a6e30', text: 'Their response time was prompt and professional, ensuring all my questions were answered quickly. The customer service team went above and beyond to make the process smooth and stress-free, while the production team delivered a final product that exceeded my expectations.' },
+];
+
+document.getElementById('testimonialsGrid').innerHTML = tData.map(t => `
+  <div class="t-card">
+    <div class="t-avatar-row">
+      <div class="t-avatar" style="background:${t.color}">${t.initial}</div>
+      <div>
+        <div class="t-name">${t.name}</div>
+        <div class="t-role">Author</div>
+      </div>
+    </div>
+    <div class="t-text">${t.text}</div>
+    <div class="t-stars">★★★★★</div>
+    <div class="t-quote-mark">"</div>
+  </div>
+`).join('');
+</script>
+</body>
+</html>
